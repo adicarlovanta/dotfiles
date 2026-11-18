@@ -16,6 +16,11 @@ write_files() {
         echo "Creating symlink to $name in home directory."
         cat "$script_dir/$name" >> "$HOME/$name"
     done
+
+    mkdir -p "$HOME/.claude/skills"
+    for skill in "$script_dir"/.claude/skills/*/; do
+        ln -sfn "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
+    done
 }
 
 cat "$script_dir/template.bashrc" >> "$HOME/.bashrc"
