@@ -1,0 +1,21 @@
+.claude/skills/create-pr/SKILL.md
+  s_2a61d7a50a0f9f::t_b7de6d501dccd6 1-25
+install.sh
+  s_2a61d7a50a0f9f::t_b84350776be833 19-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "e0eae9aa50eae2300ab4810dd7ede3eb60ac9805",
+  "prompts": {},
+  "sessions": {
+    "s_2a61d7a50a0f9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2a61d7a50a0f9f",
+        "model": "unknown"
+      },
+      "human_author": "Andrew DiCarlo <andrew.dicarlo@vanta.com>"
+    }
+  }
+}
