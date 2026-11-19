@@ -1,0 +1,21 @@
+.claude/skills/commit-greptile-push/SKILL.md
+  s_c80a7bcfc82d3d::t_30f23a5077b2d1 1-25
+.claude/skills/create-pr/SKILL.md
+  s_c80a7bcfc82d3d::t_c17d005d2ab843 13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "d68939614e2189782cbbd8f471605b5968895c7d",
+  "prompts": {},
+  "sessions": {
+    "s_c80a7bcfc82d3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c80a7bcfc82d3d",
+        "model": "unknown"
+      },
+      "human_author": "Andrew DiCarlo <andrew.dicarlo@vanta.com>"
+    }
+  }
+}
