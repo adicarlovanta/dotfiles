@@ -1,0 +1,21 @@
+.config/caveman/config.json
+  s_a8eb4078b01568::t_a2a62419d2967a 1
+install.sh
+  s_a8eb4078b01568::t_36dece425491bd 49-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "91604484932d249822f397c62d9830aa625fa018",
+  "prompts": {},
+  "sessions": {
+    "s_a8eb4078b01568": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_a8eb4078b01568",
+        "model": "unknown"
+      },
+      "human_author": "Andrew DiCarlo <andrew.dicarlo@vanta.com>"
+    }
+  }
+}
