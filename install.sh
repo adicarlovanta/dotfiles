@@ -46,3 +46,6 @@ npm install -g @caveman-ai/cli
 
 
 just enable-claude-plugin issue-management
+
+mkdir -p "$HOME/.config/caveman"
+ln -sfn "$script_dir/.config/caveman/config.json" "$HOME/.config/caveman/config.json"
