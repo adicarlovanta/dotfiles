@@ -17,6 +17,7 @@ write_files() {
         cat "$script_dir/$name" >> "$HOME/$name"
     done
 
+    ln -sf "$script_dir/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
     mkdir -p "$HOME/.claude/skills"
     for skill in "$script_dir"/.claude/skills/*/; do
         ln -sfn "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
