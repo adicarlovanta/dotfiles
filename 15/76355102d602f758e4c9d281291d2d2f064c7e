@@ -1,0 +1,21 @@
+.claude/CLAUDE.md
+  s_503f29f2fea881::t_8f9a2ed8196157 1-11
+install.sh
+  s_503f29f2fea881::t_e24180178b8ab0 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "1576355102d602f758e4c9d281291d2d2f064c7e",
+  "prompts": {},
+  "sessions": {
+    "s_503f29f2fea881": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_503f29f2fea881",
+        "model": "unknown"
+      },
+      "human_author": "Andrew DiCarlo <andrew.dicarlo@vanta.com>"
+    }
+  }
+}
