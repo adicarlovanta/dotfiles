@@ -22,6 +22,12 @@ write_files() {
     for skill in "$script_dir"/.claude/skills/*/; do
         ln -sfn "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
     done
+
+    mkdir -p "$HOME/.pi/agent/extensions"
+    for ext in "$script_dir"/.pi/agent/extensions/*.ts; do
+        [ -e "$ext" ] || continue
+        ln -sfn "$ext" "$HOME/.pi/agent/extensions/$(basename "$ext")"
+    done
 }
 
 cat "$script_dir/template.bashrc" >> "$HOME/.bashrc"
