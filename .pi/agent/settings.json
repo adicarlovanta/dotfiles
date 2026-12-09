@@ -1,0 +1,11 @@
+{
+  "defaultProvider": "github-copilot",
+  "defaultModel": "gemini-4-neon",
+  "skills": [
+    "/workspaces/obsidian/.claude/plugins/issue-management/skills"
+  ],
+  "hideThinkingBlock": true,
+  "packages": [
+    "npm:pi-scheduler"
+  ]
+}

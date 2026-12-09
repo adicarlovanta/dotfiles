@@ -24,6 +24,8 @@ write_files() {
     done
 
     mkdir -p "$HOME/.pi/agent/extensions"
+    cp "$script_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
+    cp "$script_dir/.pi/agent/trust.json" "$HOME/.pi/agent/trust.json"
     for ext in "$script_dir"/.pi/agent/extensions/*.ts; do
         [ -e "$ext" ] || continue
         ln -sfn "$ext" "$HOME/.pi/agent/extensions/$(basename "$ext")"
@@ -56,3 +58,8 @@ just enable-claude-plugin issue-management
 
 mkdir -p "$HOME/.config/caveman"
 ln -sfn "$script_dir/.config/caveman/config.json" "$HOME/.config/caveman/config.json"
+caveman enable pi
+
+if command -v pi >/dev/null 2>&1; then
+    pi update --extensions --no-approve
+fi
