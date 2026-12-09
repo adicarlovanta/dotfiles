@@ -6,7 +6,7 @@
   ],
   "hideThinkingBlock": true,
   "packages": [
-    "npm:pi-scheduler",
+    "npm:@maxiaochao/pi-scheduler",
     "npm:@casualjim/pi-caveman"
   ]
 }
