@@ -58,6 +58,8 @@ just enable-claude-plugin issue-management
 
 mkdir -p "$HOME/.config/caveman"
 ln -sfn "$script_dir/.config/caveman/config.json" "$HOME/.config/caveman/config.json"
+mkdir -p "$HOME/.config/pi-caveman"
+ln -sfn "$script_dir/.config/pi-caveman/config.json" "$HOME/.config/pi-caveman/config.json"
 caveman enable pi
 
 if command -v pi >/dev/null 2>&1; then
