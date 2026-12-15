@@ -26,6 +26,7 @@ write_files() {
     mkdir -p "$HOME/.pi/agent/extensions"
     cp "$script_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
     cp "$script_dir/.pi/agent/trust.json" "$HOME/.pi/agent/trust.json"
+    ln -sf "$script_dir/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
     for ext in "$script_dir"/.pi/agent/extensions/*.ts; do
         [ -e "$ext" ] || continue
         ln -sfn "$ext" "$HOME/.pi/agent/extensions/$(basename "$ext")"
