@@ -1,6 +1,6 @@
 {
-  "defaultProvider": "github-copilot",
-  "defaultModel": "gemini-4-neon",
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-sonnet-5-5",
   "skills": [
     "/workspaces/obsidian/.claude/plugins/issue-management/skills"
   ],
