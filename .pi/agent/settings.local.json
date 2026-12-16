@@ -1,5 +1,11 @@
 {
   "lastChangelogVersion": "1.10.0",
   "defaultProvider": "anthropic",
-  "defaultModel": "claude-sonnet-5-5"
+  "defaultModel": "claude-sonnet-5-5",
+  "packages": [
+    "npm:@maxiaochao/pi-scheduler",
+    "npm:@casualjim/pi-caveman",
+    "npm:pi-mcp-adapter",
+    "npm:pi-subagent-in-memory"
+  ]
 }
