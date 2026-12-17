@@ -9,6 +9,7 @@
     "npm:@maxiaochao/pi-scheduler",
     "npm:@casualjim/pi-caveman",
     "npm:pi-mcp-adapter",
-    "npm:pi-subagent-in-memory"
+    "npm:pi-subagent-in-memory",
+    "npm:pi-subdir-context"
   ]
 }
