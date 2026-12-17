@@ -8,7 +8,7 @@ Items marked **[inferred]** were not directly verified in a session.
 
 - **Local Mac**: your interactive Pi. Config comes from `~/dotfiles` via `pi-link.sh` (local only).
 - **Ona env**: an ephemeral Linux box (user `vscode`, repo at `/workspaces/obsidian`) built from the Obsidian *project*. Config comes from `~/dotfiles/install.sh` (ephemeral only).
-- **One settings file**: `.pi/agent/settings.json` is shared. `install.sh` copies it onto envs, and `pi-link.sh` symlinks it on this Mac. Env-only keys are injected by `install.sh` (currently `skills`), not stored in the file. The old `settings.local.json` is retired. Your old local edits are in `git stash` ("local pi config changes").
+- **One settings file**: `.pi/agent/settings.json` is shared. `install.sh` copies it onto envs, and `pi-link.sh` symlinks it on this Mac. Env-only keys are injected by `install.sh` (currently the issue-management Pi extension in `extensions`), not stored in the file. The old `settings.local.json` is retired. Your old local edits are in `git stash` ("local pi config changes").
 - **No MCP adapter**: `pi-mcp-adapter` was removed, so Pi's built-in MCP is used and no `-builtin:mcp` override is needed.
 - **Two ways to drive an env**:
   1. `ona environment exec|ssh` from a local Pi (scripted, no persistent session).
@@ -27,7 +27,7 @@ Items marked **[inferred]** were not directly verified in a session.
 | 5 | Package added but not loaded | After adding the SSH extension package, "connect to the Ona env" fell back to the `ona` CLI. `~/.pi/agent/extensions` only listed `clear.ts`/`exit.ts`, and MCP showed 0 servers. | Package extensions are not under `extensions/`. They live at `~/.pi/agent/git/github.com/VantaInc/bencalabrese-personal` (`package.json` → `pi.extensions: ./pi/extensions/ssh/ssh.ts`). The package must be in the **active** settings file (the cause when there were two files), be fetched (`pi update --extensions`), and Pi must be restarted. Verify by checking that `remote_bash` exists, not by listing `extensions/`. |
 | 6 | pi-mcp-adapter vs built-in MCP | `Extension ... registers command /mcp, so built-in extension mcp was not loaded` | **Resolved:** `pi-mcp-adapter` removed from `settings.json`. Built-in MCP is used. If you re-add the adapter, also add `"extensions": ["-builtin:mcp"]`. |
 | 7 | MCP project server blocked on env | `MCP: Project servers blocked: chrome-devtools (project server approval required)` | In non-interactive (`-p`) runs, set user-global `projectServers` to `"allow"`, or ignore if you don't need the MCP server. May behave differently now that the built-in MCP is used. **[inferred]** |
-| 8 | Stale skills path | `skills` pointed at `/workspaces/obsidian/.claude/plugins/issue-management/skills`. That dir does not exist (the plugin ships no `skills/`), and the path leaked into the local config. | **Partly resolved:** the key moved out of `settings.json` into `install.sh`, which injects it on envs only. The path is unchanged and still points at the nonexistent dir. See blocker 17. The working location is the KB clone `/workspaces/issue-management-knowledge-base/.claude/skills`. |
+| 8 | Stale skills path | `skills` pointed at `/workspaces/obsidian/.claude/plugins/issue-management/skills`. That dir does not exist (the plugin ships no `skills/`), and the path leaked into the local config. | **Resolved:** `install.sh` no longer sets `skills`. On envs only, it adds `/workspaces/obsidian/.claude/plugins/issue-management/pi/issue-management.ts` to `extensions`. That extension clones the KB and exposes its skills. |
 
 ### B. Creating and reaching the env (`ona` CLI)
 
@@ -120,7 +120,7 @@ ona env delete <id>; ona env list      # verify it is gone
 
 ## Suggested dotfiles follow-ups
 
-- Point the env-only `skills` path in `install.sh` at the KB clone, or drop it (blocker 8). Consider a `projectServers` setting (blocker 7).
+- Consider a `projectServers` setting (blocker 7).
 - Export `BRANCH_PREFIX` in `template.bashrc` (blocker 23).
 - Delete `settings.local.json` and drop the stash once you're sure you don't need those edits (blocker 1).
 - Make `install.sh` idempotent (`cat >>` duplicates on rerun).
