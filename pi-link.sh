@@ -3,7 +3,7 @@
 set -e
 repo_dir=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$HOME/.pi/agent/extensions"
-ln -sf "$repo_dir/.pi/agent/settings.local.json" "$HOME/.pi/agent/settings.json"
+ln -sf "$repo_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
 ln -sf "$repo_dir/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 for ext in "$repo_dir"/.pi/agent/extensions/*.ts; do
     [ -e "$ext" ] || continue
