@@ -12,6 +12,7 @@
     "npm:pi-subagent-in-memory",
     "npm:pi-subdir-context",
     "npm:@sting8k/pi-vcc",
-    "npm:@d3ara1n/pi-context-include"
+    "npm:@d3ara1n/pi-context-include",
+    "git:github.com/VantaInc/bencalabrese-personal@main"
   ]
 }
