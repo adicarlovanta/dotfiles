@@ -25,6 +25,14 @@ write_files() {
 
     mkdir -p "$HOME/.pi/agent/extensions"
     cp "$script_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
+    # Ephemeral-only: local Mac shares settings.json via pi-link.sh and must not get this path.
+    python3 - "$HOME/.pi/agent/settings.json" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+d["skills"] = ["/workspaces/obsidian/.claude/plugins/issue-management/skills"]
+json.dump(d, open(p, "w"), indent=2)
+PY
     cp "$script_dir/.pi/agent/trust.json" "$HOME/.pi/agent/trust.json"
     ln -sf "$script_dir/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
     for ext in "$script_dir"/.pi/agent/extensions/*.ts; do
