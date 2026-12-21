@@ -45,6 +45,7 @@ for ext in wanted:
 json.dump(d, open(p, "w"), indent=2)
 PY
     cp "$script_dir/.pi/agent/trust.json" "$HOME/.pi/agent/trust.json"
+    cp "$script_dir/.pi/agent/mcp.json" "$HOME/.pi/agent/mcp.json"
     ln -sf "$script_dir/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
     for ext in "$script_dir"/.pi/agent/extensions/*.ts; do
         [ -e "$ext" ] || continue
