@@ -26,16 +26,22 @@ write_files() {
     mkdir -p "$HOME/.pi/agent/extensions"
     cp "$script_dir/.pi/agent/settings.json" "$HOME/.pi/agent/settings.json"
     # Ephemeral-only: local Mac shares settings.json via pi-link.sh and has no /workspaces/obsidian.
-    # The extension clones the issue-management KB on startup and exposes its skills.
+    # The extensions clone the issue-management and FPRM KBs on startup and expose them to Pi.
+    # Paths missing from the obsidian checkout are skipped so Pi is not pointed at a missing file.
     python3 - "$HOME/.pi/agent/settings.json" <<'PY'
-import json, sys
+import json, os, sys
 p = sys.argv[1]
-ext = "/workspaces/obsidian/.claude/plugins/issue-management/pi/issue-management.ts"
+plugins = "/workspaces/obsidian/.claude/plugins"
+wanted = [
+    f"{plugins}/issue-management/pi/issue-management.ts",
+    f"{plugins}/first-party-risk-management/pi/first-party-risk-management.ts",
+]
 d = json.load(open(p))
 d.pop("skills", None)
 exts = d.setdefault("extensions", [])
-if ext not in exts:
-    exts.append(ext)
+for ext in wanted:
+    if os.path.exists(ext) and ext not in exts:
+        exts.append(ext)
 json.dump(d, open(p, "w"), indent=2)
 PY
     cp "$script_dir/.pi/agent/trust.json" "$HOME/.pi/agent/trust.json"

@@ -8,7 +8,7 @@ Items marked **[inferred]** were not directly verified in a session.
 
 - **Local Mac**: your interactive Pi. Config comes from `~/dotfiles` via `pi-link.sh` (local only).
 - **Ona env**: an ephemeral Linux box (user `vscode`, repo at `/workspaces/obsidian`) built from the Obsidian *project*. Config comes from `~/dotfiles/install.sh` (ephemeral only).
-- **One settings file**: `.pi/agent/settings.json` is shared. `install.sh` copies it onto envs, and `pi-link.sh` symlinks it on this Mac. Env-only keys are injected by `install.sh` (currently the issue-management Pi extension in `extensions`), not stored in the file. The old `settings.local.json` is retired. Your old local edits are in `git stash` ("local pi config changes").
+- **One settings file**: `.pi/agent/settings.json` is shared. `install.sh` copies it onto envs, and `pi-link.sh` symlinks it on this Mac. Env-only keys are injected by `install.sh` (currently the issue-management and first-party-risk-management Pi extensions in `extensions`, each only when its file exists in the obsidian checkout), not stored in the file. The old `settings.local.json` is retired. Your old local edits are in `git stash` ("local pi config changes").
 - **No MCP adapter**: `pi-mcp-adapter` was removed, so Pi's built-in MCP is used and no `-builtin:mcp` override is needed.
 - **Two ways to drive an env**:
   1. `ona environment exec|ssh` from a local Pi (scripted, no persistent session).
